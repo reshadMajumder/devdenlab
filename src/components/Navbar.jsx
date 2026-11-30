@@ -63,7 +63,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-5 lg:space-x-8">
             <Link
               to="/"
               className="text-sm font-medium text-gray-900 hover:text-primary transition-colors duration-200"
@@ -106,9 +106,9 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 12 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-full -left-[340px] w-[920px] bg-white rounded-2xl shadow-xl border border-gray-100 p-6"
+                    className="absolute top-full md:-left-44 lg:-left-[320px] w-[calc(100vw-2rem)] md:w-[680px] lg:w-[880px] bg-white rounded-2xl shadow-xl border border-gray-100 p-5 lg:p-6"
                   >
-                    <div className="grid grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                       {servicesData.map((service) => {
                         const Icon = service.icon;
                         return (
@@ -217,7 +217,7 @@ export default function Navbar() {
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
-                className="fixed top-0 right-0 h-full w-[300px] bg-white shadow-2xl md:hidden overflow-y-auto"
+                className="fixed top-0 right-0 h-full w-full max-w-[300px] bg-white shadow-2xl md:hidden overflow-y-auto"
               >
                 <div className="p-5 flex flex-col min-h-full">
                   <div className="flex justify-end mb-6">

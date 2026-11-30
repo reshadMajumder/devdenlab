@@ -125,7 +125,7 @@ export default function TeamShowcase() {
           </div>
         </motion.div>
 
-        <div className="relative h-[700px] bottom-[10rem] -left-[10rem] max-w-2xl mx-auto">
+        <div className="relative h-[460px] sm:h-[580px] max-w-2xl mx-auto">
           <AnimatePresence>
             {team.map((member, index) => (
               <motion.div
@@ -141,7 +141,7 @@ export default function TeamShowcase() {
                 style={{ zIndex: getPosition(index).zIndex }}
               >
                 <div
-                  className="relative w-72 h-96 group cursor-pointer"
+                  className="relative w-56 h-72 sm:w-72 sm:h-96 group cursor-pointer"
                   onClick={() => setCurrentIndex(index)}
                   onMouseEnter={() => {
                     setHoveredMember({ ...member, index });

@@ -43,64 +43,60 @@ export default function ProcessFlow() {
   ];
 
   return (
-    <section id="process" className="bg-gray-900 overflow-hidden py-20">
+    <section id="process" className="bg-gray-900 overflow-hidden py-16 sm:py-20">
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-block mb-4">
-            <div className="relative bg-gray-800/80 backdrop-blur-sm rounded-full px-8 py-3 border border-primary/30">
-              <h4 className="text-primary uppercase tracking-widest text-sm font-medium">
-                Our Process
-              </h4>
-            </div>
-          </div>
-          <h2 className="text-4xl font-bold text-white mb-6">How We Work</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white">How We Work</h2>
         </motion.div>
 
-        {/* Mobile Timeline (Vertical) */}
+        {/* Mobile & Tablet Timeline (Vertical) */}
         <div className="block lg:hidden">
-          <div className="relative">
+          <div className="relative pl-6 sm:pl-8">
             <motion.div
-              className="absolute top-0 bottom-0 w-[2px] -translate-x-1/2 origin-top"
+              className="absolute left-2 sm:left-3 top-0 bottom-0 w-[2px] origin-top"
               style={{
                 background: 'linear-gradient(180deg, #0066FF 0%, rgba(0, 102, 255, 0.2) 100%)',
-                height: '100%',
               }}
               initial={{ scaleY: 0, opacity: 0 }}
               animate={inView ? { scaleY: 1, opacity: 1 } : { scaleY: 0, opacity: 0 }}
               transition={{ duration: 0.8, ease: 'easeInOut' }}
             />
 
-            {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                className="relative mb-16 last:mb-0"
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.3 + index * 0.15,
-                  ease: 'easeOut',
-                }}
-              >
-                <div className="bg-gray-800/90 backdrop-blur-sm p-6 rounded-xl border border-gray-700 hover:border-primary/50 transition-all duration-300 relative mx-4">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-gray-900/70 border border-gray-700 text-gray-300">
-                      <step.icon strokeWidth={1.5} aria-hidden="true" className="text-xl" />
-                    </div>
-                    <div>
-                      <h3 className="text-white font-semibold text-lg mb-2">{step.text}</h3>
-                      <p className="text-gray-400 text-sm">{step.description}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+              {steps.map((step, index) => (
+                <motion.div
+                  key={index}
+                  className="relative"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.2 + index * 0.1,
+                    ease: 'easeOut',
+                  }}
+                >
+                  <div className="bg-gray-800/90 backdrop-blur-sm p-5 sm:p-6 rounded-xl border border-gray-700 hover:border-primary/50 transition-all duration-300 h-full">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded-lg bg-gray-900/70 border border-gray-700 text-gray-300 shrink-0">
+                        <step.icon strokeWidth={1.5} aria-hidden="true" className="text-xl" />
+                      </div>
+                      <div>
+                        <h3 className="text-white font-semibold text-base sm:text-lg mb-1.5">
+                          {step.text}
+                        </h3>
+                        <p className="text-gray-400 text-sm">{step.description}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
 

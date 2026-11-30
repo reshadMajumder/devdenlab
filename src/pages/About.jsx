@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { FiCheck } from 'react-icons/fi';
 // import TeamShowcase from '../components/about/TeamShowcase';
 import CultureGallery from '../components/about/CultureGallery';
 import CompanyStats from '../components/about/CompanyStats';
@@ -58,7 +59,7 @@ export default function About() {
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                     className="flex items-center gap-3"
                   >
-                    <div className="w-2 h-2 rounded-full bg-primary" />
+                    <FiCheck strokeWidth={1.75} aria-hidden="true" className="w-4 h-4 text-primary shrink-0" />
                     <span>{item}</span>
                   </motion.div>
                 ))}

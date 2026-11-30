@@ -32,22 +32,19 @@ export default function Blog() {
     : filteredPosts;
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-20">
+    <div className="min-h-screen bg-gray-50 pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            Blog &amp; Insights
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Engineering notes from DevDen Lab
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
             Practical lessons on software architecture, cloud reliability, product design, and building dependable digital systems.
           </p>
         </motion.div>
@@ -119,10 +116,10 @@ export default function Blog() {
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="lg:col-span-6 p-8 md:p-10 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-4">
+              <div className="lg:col-span-6 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
+                <div className="flex flex-wrap items-center gap-3 mb-4">
                   <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
-                    Featured &middot; {featuredPost.category}
+                    {featuredPost.category}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
                     <FiClock strokeWidth={1.5} aria-hidden="true" className="w-3.5 h-3.5" />

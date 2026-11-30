@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiClock, FiMessageSquare, FiCheckCircle } from 'react-icons/fi';
+import { FiClock, FiMessageSquare, FiCheckCircle, FiCheck } from 'react-icons/fi';
 
 export default function ClientPathway() {
   const [ref, inView] = useInView({
@@ -37,20 +37,16 @@ export default function ClientPathway() {
   ];
 
   return (
-    <section className="bg-white py-20 overflow-hidden">
+    <section className="bg-white py-16 sm:py-20 overflow-hidden">
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           {/* Left Column */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="relative">
-              <div className="absolute -left-4 -top-4 w-12 h-12 bg-primary/10 rounded-full" aria-hidden="true" />
-              <h4 className="text-primary uppercase tracking-wider mb-4">CONSULTING EXCELLENCE</h4>
-              <h2 className="text-4xl font-bold mb-6">Best pathway to our clients.</h2>
-            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-6">Best pathway to our clients.</h2>
 
             <p className="text-gray-600 mb-8 relative pl-4">
               <motion.span
@@ -77,14 +73,14 @@ export default function ClientPathway() {
               {features.map((feature, index) => (
                 <motion.li
                   key={index}
-                  className="flex items-center gap-3"
+                  className="flex items-center gap-3 text-gray-800"
                   variants={{
                     hidden: { opacity: 0, x: -16 },
                     visible: { opacity: 1, x: 0 },
                   }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
+                  <FiCheck strokeWidth={1.75} aria-hidden="true" className="w-4 h-4 text-primary shrink-0" />
                   <span>{feature}</span>
                 </motion.li>
               ))}
@@ -108,27 +104,27 @@ export default function ClientPathway() {
               </svg>
             </div>
 
-            <div className="relative space-y-12">
+            <div className="relative space-y-6 md:space-y-12">
+              <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[0.1rem] bg-gradient-to-b from-primary/80 to-primary/20" />
+
               {steps.map((step, index) => (
                 <div
                   key={index}
-                  className={`relative flex ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
+                  className={`relative flex ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
-                  <div className="max-sm:hidden absolute left-1/2 top-0 bottom-0 w-[0.1rem] bg-gradient-to-b from-primary/80 to-primary/20" />
-
                   <motion.div
-                    className={`md:w-[calc(50%-2rem)] ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}
-                    initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-                    animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+                    className={`w-full md:w-[calc(50%-2rem)] ${index % 2 === 0 ? 'md:pr-4' : 'md:pl-4'}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 0.5, delay: index * 0.15 }}
                   >
                     <div
-                      className={`relative p-6 rounded-2xl ${
+                      className={`relative p-5 sm:p-6 rounded-2xl ${
                         index === 0 ? 'bg-gradient-to-br from-primary to-primary/80 text-white' : 'bg-white'
                       } shadow-lg hover:shadow-xl transition-shadow duration-300 border border-primary/10 backdrop-blur-sm`}
                     >
                       <div
-                        className={`absolute top-1/2 ${
+                        className={`hidden md:block absolute top-1/2 ${
                           index % 2 === 0 ? 'right-0 translate-x-full' : 'left-0 -translate-x-full'
                         } w-8 h-[2px] bg-gradient-to-r ${
                           index % 2 === 0 ? 'from-primary to-transparent' : 'from-transparent to-primary'
@@ -137,19 +133,19 @@ export default function ClientPathway() {
 
                       <div className="flex items-center gap-4 mb-4">
                         <div
-                          className={`w-12 h-12 flex items-center justify-center rounded-xl ${
+                          className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl shrink-0 ${
                             index === 0 ? 'bg-white text-primary' : 'bg-primary/10 text-primary'
-                          } font-bold text-xl`}
+                          } font-bold text-lg sm:text-xl`}
                         >
                           {step.number}
                         </div>
-                        <h3 className={`text-xl font-bold ${index === 0 ? 'text-white' : 'text-gray-800'}`}>
+                        <h3 className={`text-lg sm:text-xl font-bold ${index === 0 ? 'text-white' : 'text-gray-800'}`}>
                           {step.title}
                         </h3>
                       </div>
 
                       <div className="flex items-start gap-4">
-                        <div className={`p-2.5 rounded-lg ${index === 0 ? 'bg-white/10 text-white' : 'bg-gray-50 text-gray-500'}`}>
+                        <div className={`p-2.5 rounded-lg shrink-0 ${index === 0 ? 'bg-white/10 text-white' : 'bg-gray-50 text-gray-500'}`}>
                           <step.icon strokeWidth={1.5} aria-hidden="true" className="text-lg" />
                         </div>
                         <p className={`text-sm leading-relaxed ${index === 0 ? 'text-white/90' : 'text-gray-600'}`}>
@@ -159,7 +155,7 @@ export default function ClientPathway() {
                     </div>
                   </motion.div>
 
-                  <div className="hidden sm:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                  <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                     <motion.div
                       className={`w-4 h-4 rounded-full ${
                         index === 0 ? 'bg-primary' : 'bg-primary/60'

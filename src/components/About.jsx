@@ -69,7 +69,7 @@ const About = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
                   We Build
                   <br />
                   <span className="text-primary">Digital Future</span>
@@ -91,7 +91,7 @@ const About = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.35 }}
-                className="flex flex-wrap gap-6 pt-6"
+                className="flex flex-wrap gap-3 sm:gap-4 pt-4"
               >
                 {['React', 'Node.js', 'Python', 'AWS', 'Docker'].map((tech) => (
                   <div
@@ -180,13 +180,13 @@ const About = () => {
                     Learn More
                   </Link>
                 </div>
-                <div className="flex-1">
-                  <div className="relative">
-                    <div className="absolute -inset-4 bg-yellow-400/20 rounded-xl transform rotate-3" />
+                <div className="flex-1 w-full">
+                  <div className="relative mx-auto max-w-[35rem]">
+                    <div className="absolute -inset-3 sm:-inset-4 bg-yellow-400/20 rounded-xl transform rotate-3" />
                     <img
                       src={feature.image}
                       alt={feature.title}
-                      className="relative w-[35rem] rounded-lg shadow-lg"
+                      className="relative w-full rounded-lg shadow-lg"
                     />
                   </div>
                 </div>
@@ -267,30 +267,30 @@ const About = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="grid grid-cols-2 gap-4"
+              className="grid grid-cols-2 gap-3 sm:gap-4"
             >
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <img
                   src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800"
                   alt="Team discussion"
-                  className="w-full h-48 object-cover rounded-2xl shadow-lg"
+                  className="w-full h-36 sm:h-48 object-cover rounded-2xl shadow-lg"
                 />
                 <img
                   src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800"
                   alt="Engineering workshop"
-                  className="w-full h-64 object-cover rounded-2xl shadow-lg"
+                  className="w-full h-48 sm:h-64 object-cover rounded-2xl shadow-lg"
                 />
               </div>
-              <div className="space-y-4 pt-8">
+              <div className="space-y-3 sm:space-y-4 pt-6 sm:pt-8">
                 <img
                   src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800"
                   alt="Design review"
-                  className="w-full h-64 object-cover rounded-2xl shadow-lg"
+                  className="w-full h-48 sm:h-64 object-cover rounded-2xl shadow-lg"
                 />
                 <img
                   src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800"
                   alt="Collaborative planning"
-                  className="w-full h-48 object-cover rounded-2xl shadow-lg"
+                  className="w-full h-36 sm:h-48 object-cover rounded-2xl shadow-lg"
                 />
               </div>
             </motion.div>

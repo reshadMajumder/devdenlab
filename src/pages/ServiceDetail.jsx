@@ -36,10 +36,10 @@ export default function ServiceDetail() {
   return (
     <div className="bg-gray-50 pt-24 pb-20">
       {/* Hero Banner */}
-      <section className="bg-white border-b border-gray-100 py-16">
+      <section className="bg-white border-b border-gray-100 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-sm text-gray-500">
+          <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
               <li>
                 <Link to="/" className="hover:text-gray-900 transition-colors">
                   Home
@@ -62,19 +62,14 @@ export default function ServiceDetail() {
             transition={{ duration: 0.45 }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-gray-50 border border-gray-200/80 flex items-center justify-center text-gray-600">
-                <Icon strokeWidth={1.5} aria-hidden="true" className="w-6 h-6" />
-              </div>
-              <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
-                {service.category}
-              </span>
+            <div className="w-12 h-12 rounded-2xl bg-gray-50 border border-gray-200/80 flex items-center justify-center text-gray-600 mb-6">
+              <Icon strokeWidth={1.5} aria-hidden="true" className="w-6 h-6" />
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               {service.name}
             </h1>
-            <p className="text-xl text-gray-600 leading-relaxed mb-6">
+            <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-6">
               {service.tagline}
             </p>
             <p className="text-base text-gray-600 leading-relaxed mb-8">

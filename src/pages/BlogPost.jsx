@@ -34,10 +34,10 @@ export default function BlogPost() {
   return (
     <article className="bg-gray-50 pt-24 pb-20">
       {/* Article Header */}
-      <header className="bg-white border-b border-gray-100 py-14">
+      <header className="bg-white border-b border-gray-100 py-10 sm:py-14">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-sm text-gray-500">
+          <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
               <li>
                 <Link to="/" className="hover:text-gray-900 transition-colors">
                   Home
@@ -50,7 +50,7 @@ export default function BlogPost() {
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-gray-900 font-medium truncate">{post.title}</li>
+              <li className="text-gray-900 font-medium break-words">{post.title}</li>
             </ol>
           </nav>
 
@@ -60,7 +60,7 @@ export default function BlogPost() {
             transition={{ duration: 0.45 }}
           >
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
                 {post.category}
               </span>
               <span className="text-sm text-gray-500">{post.date}</span>
@@ -70,10 +70,10 @@ export default function BlogPost() {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-5">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-5">
               {post.title}
             </h1>
-            <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-10">
+            <p className="text-base sm:text-xl text-gray-600 leading-relaxed mb-8 sm:mb-10">
               {post.excerpt}
             </p>
 
@@ -164,9 +164,10 @@ export default function BlogPost() {
                 <h3 className="text-base font-semibold text-gray-900 mb-2 group-hover:text-primary transition-colors">
                   {related.title}
                 </h3>
-                <p className="text-xs text-gray-500 mt-auto pt-3">
-                  {related.date} &middot; {related.readTime}
-                </p>
+                <div className="flex items-center justify-between text-xs text-gray-500 mt-auto pt-3">
+                  <span>{related.date}</span>
+                  <span>{related.readTime}</span>
+                </div>
               </div>
             </Link>
           ))}
