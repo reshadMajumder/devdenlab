@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid #0066FF;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-white text-primary px-6 py-3 rounded-lg border border-primary hover:bg-gray-50 transition-colors;
+  }
+}
+
+.path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path {
+    animation: dash 2s ease-in-out forwards;
+  }
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
